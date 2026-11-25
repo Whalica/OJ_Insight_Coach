@@ -8,6 +8,7 @@
 ## 需求文档
 
 - **当前基线：[软件需求规格说明书 v2.0](docs/OJ_Insight_Coach_SRS_v2.0.md)** — 包含功能需求、业务流程、数据与统计口径、接口、非功能要求、分期和验收要求。
+- 模块规范：[模块一 协会管理模块 需求规范 v1.0](docs/modules/OJ_Insight_Coach_MEM_Requirement_Spec_v1.0.md) — 展开 v2.0 第 5.2 节，规定招新导入、审核、身份模型、考核奖惩、统计导出与退出的字段规则和验收标准。
 - 历史资料：[软件需求规格说明书 v1.0](docs/OJ_Insight_Coach_SRS_v1.0.md) — 保留用于追溯，不作为当前实现依据。
 
 开发与验收以 v2.0 为依据。README 用于快速了解项目；完整规则、需求编号和待定事项请查阅规格说明书。文档中的 TBD 应在对应阶段设计与验收前关闭，不默认视为已有结论。
@@ -103,6 +104,7 @@ OJ Insight Coach 规划为独立桌面应用，支持 Windows、macOS、Linux。
 | --- | --- |
 | [README.md](README.md) | 项目定位、功能范围和分期概览 |
 | [docs/OJ_Insight_Coach_SRS_v2.0.md](docs/OJ_Insight_Coach_SRS_v2.0.md) | 当前定稿需求基线 |
+| [docs/modules/OJ_Insight_Coach_MEM_Requirement_Spec_v1.0.md](docs/modules/OJ_Insight_Coach_MEM_Requirement_Spec_v1.0.md) | 模块一「协会管理」需求规范 |
 | [docs/OJ_Insight_Coach_SRS_v1.0.md](docs/OJ_Insight_Coach_SRS_v1.0.md) | 历史需求资料 |
 | [LICENSE](LICENSE) | MIT 许可证 |
 
