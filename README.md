@@ -2,8 +2,34 @@
 
 面向程序设计社团与 XCPC 集训的本地教练端，帮助负责人统一管理会员档案、多 OJ 训练数据、训练计划、集训、队伍与赛事，并逐步建立能力画像和训练建议。
 
-> **当前状态：需求基线已定稿，应用尚未实现。**  
-> 本仓库目前包含软件需求规格说明书及项目说明，尚无应用代码、安装包或可运行版本。下文介绍产品目标与分期交付范围，不代表功能已经上线。
+> **当前状态：Tauri 桌面应用开发中。**
+>
+> 当前实现覆盖成员管理、招新审核、日常训练、计划与题单任务、集训、队伍阵容、赛事台账、部分 OJ 数据接入和本地备份。正式 M1–M5 的验收范围见需求文档。
+
+## 运行训练台账
+
+Coach 沿用 OJ Insight 的技术栈。React 和 TypeScript 负责界面，Tauri 2 连接前端与 Rust 命令，SQLite 保存本地主档。准备 Tauri 2 平台前置依赖、Rust、Node.js 和 pnpm 后，在仓库目录运行：
+
+```powershell
+pnpm install
+pnpm tauri dev
+```
+
+使用 `pnpm build` 检查并构建前端，使用 `pnpm tauri build` 构建当前系统的桌面发行包。日常使用直接启动桌面应用，只有主动同步公开 OJ 数据时需要联网。
+
+1. 在「成员名单」添加或导入既有在训成员。CSV 需要「学号」「姓名」两列，「分组」可选。报名名单放在「招新审核」，同意后才进入在训名单。
+2. 日常训练从「训练场次」新建。寒假集训从「集训管理」建立名单、日期、训练方式和考勤设置，再添加关联场次。场次创建时保存参训名单快照。
+3. 在场次中登记出勤、完成情况、成绩和跟进，也可导入包含「学号」「成绩」的 CSV。集训支持考勤汇总、结营总结和归档。
+4. 在成员档案绑定公开账号。Codeforces 和 AtCoder 支持手动获取部分公开数据，六个平台均支持 [无凭据快照格式](docs/training-snapshot.md)。
+5. 在「数据与备份」保存完整 SQLite 备份或校验恢复。恢复前保留当前主档副本。
+6. 在「训练计划」维护整体、阶段和个人计划，导入 OJI 题单并把任务分配给成员。界面分别显示能匹配的 AC 记录和人工核对结论。
+7. 在「队伍管理」记录成员的在队区间。在「赛事管理」保存个人或队伍报名时的名单，另行登记官方确认、费用、参赛、成绩与复盘。
+
+主档保存在当前用户的应用数据目录。Windows 默认使用 `%LOCALAPPDATA%\com.ojinsight.coach\coach.sqlite3`。「设置 → 数据与备份」会显示实际使用的路径。受限环境可在 EXE 旁放置 `Coach.workspace`（只写一行可写工作区的绝对目录），也可通过环境变量 `OJ_INSIGHT_COACH_DATA_DIR` 指定目录。环境变量优先。相同的工作区配置总是打开同一份主档。使用电子表格打开 CSV 时，按文本导入学号列可保留前导零。
+
+Windows 压缩包应完整解压。首次升级时，如果固定位置尚未创建主档，应用可迁移同目录的旧版 `CoachData` 主档，并留存原文件。若旧主档在另一个解压目录，可通过「设置 → 数据与备份」选择该目录的 `CoachData\coach.sqlite3` 恢复。启动失败时，错误窗口会显示原因和可用的 `Coach-startup.log` 位置。
+
+公开同步失败时仍可使用历史快照和手工记录。OJI 仍需提供符合接口的训练数据导出。XCPC 专项资格与分配、能力建议，以及正式验收中尚未覆盖的要求继续按 SRS 推进。
 
 ## 需求文档
 
@@ -103,12 +129,15 @@ OJ Insight Coach 规划为独立桌面应用，支持 Windows、macOS、Linux。
 | 文件 | 用途 |
 | --- | --- |
 | [README.md](README.md) | 项目定位、功能范围和分期概览 |
+| [src/](src/) | React 前端和 Tauri 命令调用 |
+| [src-tauri/src/](src-tauri/src/) | Rust 命令、业务规则、同步与 SQLite 存储 |
+| [docs/training-snapshot.md](docs/training-snapshot.md) | 六平台无凭据快照约定 |
 | [docs/OJ_Insight_Coach_SRS_v2.0.md](docs/OJ_Insight_Coach_SRS_v2.0.md) | 当前定稿需求基线 |
 | [docs/modules/OJ_Insight_Coach_MEM_Requirement_Spec_v1.0.md](docs/modules/OJ_Insight_Coach_MEM_Requirement_Spec_v1.0.md) | 模块一「协会管理」需求规范 |
 | [docs/OJ_Insight_Coach_SRS_v1.0.md](docs/OJ_Insight_Coach_SRS_v1.0.md) | 历史需求资料 |
 | [LICENSE](LICENSE) | MIT 许可证 |
 
-目前尚未确定开发框架、构建方式和运行命令，后续应随实际实现补充安装、开发与测试说明。
+正式功能范围和验收仍以 SRS 为准。
 
 ## 反馈与贡献
 

@@ -1,0 +1,23 @@
+[package]
+name = "oj-insight-coach"
+version = "0.1.0"
+edition = "2021"
+description = "Local workspace for competitive programming teams"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = "=2.6.3"
+
+[dependencies]
+tauri = "=2.11.5"
+tauri-plugin-dialog = "=2.7.2"
+rusqlite = { version = "0.32", features = ["bundled", "backup"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = "0.4"
+csv = "1"
+encoding_rs = "0.8"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+tokio = { version = "1", features = ["sync", "time"] }
